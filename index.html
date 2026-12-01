@@ -113,17 +113,16 @@
       <li><b>알고리즘 · CS 스터디</b><span>스터디장 (5인, 6개월)<br>SSAFY 우수 스터디 4회 선정<br><a href="https://solved.ac/wogns5358" target="_blank" rel="noopener">solved.ac 풀이 기록 ↗</a></span></li>
       <li><b>IT-doc</b><span>Django, Vue 기반 병원 추천 웹</span></li></ul></div>
   </div>
-  <dl class="skills rv">
-    <dt class="label">AI</dt><dd>Python · Gemini API · PyTorch · mediapipe</dd>
-    <dt class="label">Speech · Search</dt><dd>faster-whisper · OpenSearch · FastAPI</dd>
-    <dt class="label">Frontend</dt><dd>React · TypeScript · Vue</dd>
-    <dt class="label">DevOps · ETC</dt><dd>Docker · Jenkins · Nginx · C</dd>
-  </dl>
+  <div class="skills rv">
+    <div class="sk-head"><span class="label">Skills</span>
+      <ul class="sk-legend"><li><span class="lv" data-lv="3"><i></i><i></i><i></i></span><b>능숙</b>프로젝트에서 주도적으로 사용하며 문제를 해결함</li><li><span class="lv" data-lv="2"><i></i><i></i><i></i></span><b>활용 가능</b>프로젝트 기능 구현에 직접 사용함</li><li><span class="lv" data-lv="1"><i></i><i></i><i></i></span><b>사용 경험</b>학습 · 실습에서 사용함</li></ul></div>
+    <div class="sk-grid" id="skills"></div>
+  </div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
   <span class="label">Contact</span>
-  <p class="contact-lead">다음 <em>문제</em>를 찾고 있습니다.</p>
+  <p class="contact-lead type">다음 <em>문제</em>를 찾고 있습니다.</p>
   <a class="mail" href="mailto:h202407@gmail.com">h202407@gmail.com</a>
   <div class="cta">
     <a class="btn" href="https://github.com/42JH" target="_blank" rel="noopener">GitHub ↗</a>
@@ -150,6 +149,18 @@ document.getElementById('list').innerHTML = PROJECTS.map((p, i) => `
     <div class="more"><span class="go" aria-hidden="true">→</span><span>자세히 보기</span></div>
   </a>`).join('');
 const $ = id => document.getElementById(id);
+// skills: [name, icon file in img/skills (brand color baked in), level 1-3]
+const SKILLS = [
+  ['AI', [['Python', 'python', 3], ['Gemini API', 'googlegemini', 3], ['OpenAI API', 'openai', 2], ['PyTorch', 'pytorch', 2], ['mediapipe', 'mediapipe', 2], ['faster-whisper', 'openai', 3]]],
+  ['Search · Data', [['OpenSearch', 'opensearch', 3], ['bge-m3 임베딩', 'huggingface', 2], ['PostgreSQL', 'postgresql', 2], ['SQLite', 'sqlite', 2]]],
+  ['Web', [['React', 'react', 3], ['TypeScript', 'typescript', 2], ['FastAPI', 'fastapi', 2], ['Vue', 'vuedotjs', 2], ['Django', 'django', 2]]],
+  ['DevOps · ETC', [['C', 'c', 2], ['Docker', 'docker', 2], ['Jenkins', 'jenkins', 2], ['Nginx', 'nginx', 2], ['AWS', 'amazonwebservices', 2]]],
+  ['AI Coding', [['Claude Code', 'claude', 3], ['Codex', 'openai', 3], ['Orca 멀티 에이전트', 'orca', 3]]],
+  ['Collaboration', [['GitHub · GitLab', 'github', 3], ['Jira', 'jira', 3], ['Postman', 'postman', 2], ['Figma', 'figma', 2], ['Notion', 'notion', 2]]]
+];
+const LV = ['', '사용 경험', '활용 가능', '능숙'];
+$('skills').innerHTML = SKILLS.map(([g, items]) => `<div><span class="label">${g}</span><ul>${items.map(([n, ic, lv]) =>
+  `<li><span class="ic"><img src="img/skills/${ic}.svg" alt=""></span><b>${n}</b><span class="lv" data-lv="${lv}" title="${LV[lv]}" aria-label="숙련도 ${lv}/3, ${LV[lv]}"><i></i><i></i><i></i></span></li>`).join('')}</ul></div>`).join('');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // hero: the example word is erased and retyped in that project's color
@@ -226,8 +237,11 @@ const show = document.getElementById('show'), slides = [...document.querySelecto
 const activate = i => { slides.forEach((s, k) => s.classList.toggle('on', k === i)); show.style.setProperty('--pc', PROJECTS[i].color);
   document.querySelectorAll('.sblock').forEach((b, k) => b.classList.toggle('on', k === i)); };
 activate(0);
-const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && activate(+e.target.dataset.i)), { rootMargin: '-45% 0px -45% 0px' });
+// cursor glow takes the color of the project in view, back to the accent outside the project list
+const glowTo = c => c ? document.documentElement.style.setProperty('--glow', c) : document.documentElement.style.removeProperty('--glow');
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { activate(+e.target.dataset.i); glowTo(PROJECTS[+e.target.dataset.i].color); } }), { rootMargin: '-45% 0px -45% 0px' });
 document.querySelectorAll('.sblock').forEach(b => spy.observe(b));
+new IntersectionObserver(es => es.forEach(e => !e.isIntersecting && glowTo()), { rootMargin: '-45% 0px -45% 0px' }).observe(show);
 // shared-element page transition: the clicked cover becomes the next page's cover
 document.querySelectorAll('.sblock').forEach(b => b.addEventListener('click', () => {
   const vis = matchMedia('(max-width: 900px)').matches ? b.querySelector('.sthumb') : document.querySelector(`.slide[data-id="${b.dataset.id}"]`);
