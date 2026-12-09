@@ -80,7 +80,7 @@ window.PROJECTS = [
     id: 'sia', color: '#7b8cff', no: '03', name: 'SIA', tag: '멀티모달 · 음성',
     title: '사용자가 보고 있는 화면 위치까지 파악해 PC를 조작하는 데스크톱 AI 비서',
     bg: '기존 음성 비서는 말은 알아듣지만 화면은 보지 못합니다. 기사를 보며 "이거 요약해줘"라고 하면 어떤 기사인지 되묻습니다.',
-    cover: 'img/sia_cover.webp', clip: 'img/sia_cover.mp4', coverNote: '기사를 보며 말로 요약과 저장을 시키는 장면 (시연 영상 중 18초, 소리를 끈 채 재생)', award: null,
+    cover: 'img/sia_cover.webp', thumb: 'img/sia_banner.webp', clip: 'img/sia_cover.mp4', coverNote: '기사를 보며 말로 요약과 저장을 시키는 장면 (시연 영상 중 18초, 소리를 끈 채 재생)', award: null,
     video: ['img/sia_demo.mp4', 'img/sia_demo.webp', '시연 영상 전체 (1분 54초)'],
     info: [['기간', '2026.08 ~ 09 (7주)'], ['역할', 'AI 담당 (3인), 최종 발표'], ['기여', 'Jira 이슈 346건 중 105건'], ['스택', 'PyTorch, mediapipe, faster-whisper, Gemini']],
     stats: [['156px', '시선 오차 (228px에서)'], ['24/27', 'LLM 없이 처리한 명령'], ['0/19', '미실행 원인 제거']],
@@ -132,7 +132,7 @@ window.PROJECTS = [
     id: 'dva', color: '#2ec4a6', no: '04', name: 'Dver·Dva', tag: 'AI 품질 · 웹',
     title: '전화로 택배를 접수하는 AI 상담가와 운영자용 관리자 웹',
     bg: '택배 접수는 대부분 앱이나 웹에서 이뤄져, 화면 조작이 익숙하지 않은 사람에게는 접수부터 어렵습니다. 디버(Dver)의 기업 연계 과제로, 전화 통화만으로 택배를 접수하는 서비스를 만들었습니다.',
-    cover: 'img/dva_intro.webp', clip: 'img/dva_intro.mp4', coverNote: '서비스 소개 영상 (53초, 소리를 끈 채 재생)', award: '디버(Dver) 기업 연계',
+    cover: 'img/dva_intro.webp', thumb: 'img/dva_cover.webp', clip: 'img/dva_intro.mp4', coverNote: '서비스 소개 영상 (53초, 소리를 끈 채 재생)', award: '디버(Dver) 기업 연계',
     info: [['기간', '2026.10 ~ 11 (6주)'], ['역할', '6인 팀, 관리자 웹 리드'], ['기여', 'MR 752건 중 288건'], ['스택', 'React, TypeScript, Nginx, Python']],
     stats: [['96%', '고객 불만 판정 정밀도'], ['10개', '자동 테스트 시나리오']],
     overview: {
