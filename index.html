@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,9 +27,9 @@
   <div class="hero-main">
     <div class="hero-left">
       <h1 class="mega">
-        <span class="line">수치를 믿기 전에</span>
-        <span class="line">측정 기준부터</span>
-        <span class="line accent">확인합니다.</span>
+        <span class="line"><span class="in">수치를 믿기 전에</span></span>
+        <span class="line"><span class="in">측정 기준부터</span></span>
+        <span class="line accent"><span class="in">확인합니다.</span></span>
       </h1>
       <p class="slogan">AI가 만든 결과도 평가셋과 로그로 확인한 뒤 채택합니다.</p>
       <p class="desc">라벨러 일치율이 58.9%인 것을 확인하고 평가 데이터를 다시 만들었고, 테스트는 통과했지만 실제로는 실패한 통화를 찾아 샘플 검수를 추가했습니다.</p>
@@ -41,6 +42,8 @@
     <li><span class="label">03</span><div><b>교육과정 성적우수상</b><span>SSAFY 1학기 종합성적 2등</span></div></li>
   </ul>
 </div></header>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span style="--c:#ff6a3d">자율주행 레이싱 대회 <b>전국 우승</b><i class="sep"></i></span><span style="--c:#f5b81c">MODERA 분류 정확도 <b>92.3%</b><i class="sep"></i></span><span style="--c:#7b8cff">SIA 시선 오차 <b>228→156px</b><i class="sep"></i></span><span style="--c:#2ec4a6">Dver·Dva 불만 판정 정밀도 <b>96%</b><i class="sep"></i></span><span style="--c:#f5b81c">팀 프로젝트 <b>우수상 (1위)</b><i class="sep"></i></span><span style="--c:#ff5a1f">IT-doc 적중률 <b>51.5→83%</b><i class="sep"></i></span><span style="--c:#ff6a3d">자율주행 레이싱 대회 <b>전국 우승</b><i class="sep"></i></span><span style="--c:#f5b81c">MODERA 분류 정확도 <b>92.3%</b><i class="sep"></i></span><span style="--c:#7b8cff">SIA 시선 오차 <b>228→156px</b><i class="sep"></i></span><span style="--c:#2ec4a6">Dver·Dva 불만 판정 정밀도 <b>96%</b><i class="sep"></i></span><span style="--c:#f5b81c">팀 프로젝트 <b>우수상 (1위)</b><i class="sep"></i></span><span style="--c:#ff5a1f">IT-doc 적중률 <b>51.5→83%</b><i class="sep"></i></span></div></div>
 
 <section id="projects"><div class="wrap">
   <div class="sec-head"><h2>Selected Projects</h2><span class="label">(04)</span></div>
@@ -98,7 +101,7 @@
 
 <section id="about"><div class="wrap">
   <div class="sec-head"><h2>About</h2></div>
-  <p class="statement">개발이 매력적인 이유는, 누군가의 <em>불편</em>을 <em>실제로 쓰이는 서비스</em>로 바꾸는 가장 직접적인 방법이기 때문입니다.</p>
+  <p class="statement type">개발이 매력적인 이유는, 누군가의 <em>불편</em>을 <em>실제로 쓰이는 서비스</em>로 바꾸는 가장 직접적인 방법이기 때문입니다.</p>
   <div class="about-grid">
     <div class="box rv"><span class="label">Education</span><ul>
       <li><b>삼성 청년 SW·AI 아카데미 (SSAFY)</b><span>삼성전자가 운영하는 1년 과정의 SW·AI 개발자 교육</span></li>
@@ -120,7 +123,7 @@
 
 <section class="contact" id="contact"><div class="wrap">
   <span class="label">Contact</span>
-  <p class="contact-lead">다음 <em>문제</em>를 찾고 있습니다.</p>
+  <p class="contact-lead type">다음 <em>문제</em>를 찾고 있습니다.</p>
   <a class="mail" href="mailto:h202407@gmail.com">h202407@gmail.com</a>
   <div class="cta">
     <a class="btn" href="https://github.com/42JH" target="_blank" rel="noopener">GitHub ↗</a>
@@ -161,7 +164,7 @@ $('skills').innerHTML = SKILLS.map(([g, items]) => `<div><span class="label">${g
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// workflow: the orchestration loop plays once when the diagram scrolls into view
+// workflow: the orchestration loop plays once the diagram scrolls into view, then repeats
 {
   const READ = 1900; // every status line stays up at least this long so it can be read
   const DOT = 1100;  // travel time of a dot along an edge
@@ -178,7 +181,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // one bar per session; they finish at different times, which is what parallel looks like
   const bar = (i, from, to, ms) => anim(ms, k => $('fp' + i).setAttribute('width', 56 * (from + (to - from) * k)));
   const C = ['fnC0', 'fnC1', 'fnC2'], N = ['fnMe', 'fnOr', ...C, 'fnCx', 'fnGm'];
-  const run = async () => {
+  const run = async () => { for (;;) {
     N.forEach(n => { on(n, false); $(n).classList.remove('done'); }); [0, 1, 2].forEach(i => $('fp' + i).setAttribute('width', 0));
     label('fOrT', '작업 분할 · 배분'); label('fCxT', '고칠 점 정리'); label('fGmT', '교차 검증');
     on('fnMe'); label('fMeT', '문제 정의'); await say('문제 정의');
@@ -210,8 +213,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     on('fe5'); await fly('fe5', '#7b8cff', 1700); on('fnGm', false); on('fe5', false);
     label('fOrT', '통과 보고'); on('fnOr'); await say('통과 보고');
     await fly('fe6', '#2ec4a6'); on('fnOr', false);
-    label('fMeT', '최종 검수'); on('fnMe'); await say('최종 검수 · 직접 실행해 확인'); await say($('fSt').dataset.rest);
-  };
+    label('fMeT', '최종 검수'); on('fnMe'); await say('최종 검수 · 직접 실행해 확인'); await say('');
+  } };
   // the svg is display:none on phones (the list shows instead), so it never intersects there
   if (!calm) { const fo = new IntersectionObserver(es => { if (es[0].isIntersecting) { fo.disconnect(); run(); } }, { threshold: .4 }); fo.observe(document.querySelector('.flow-svg')); }
 }
@@ -221,10 +224,24 @@ const show = document.getElementById('show'), slides = [...document.querySelecto
 const activate = i => { slides.forEach((s, k) => s.classList.toggle('on', k === i)); show.style.setProperty('--pc', PROJECTS[i].color);
   document.querySelectorAll('.sblock').forEach((b, k) => b.classList.toggle('on', k === i)); };
 activate(0);
-const spy = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting && activate(+e.target.dataset.i) }), { rootMargin: '-45% 0px -45% 0px' });
+// cursor glow takes the color of the project in view, back to the accent outside the project list
+const glowTo = c => c ? document.documentElement.style.setProperty('--glow', c) : document.documentElement.style.removeProperty('--glow');
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { activate(+e.target.dataset.i); glowTo(PROJECTS[+e.target.dataset.i].color); } }), { rootMargin: '-45% 0px -45% 0px' });
 document.querySelectorAll('.sblock').forEach(b => spy.observe(b));
+new IntersectionObserver(es => es.forEach(e => !e.isIntersecting && glowTo()), { rootMargin: '-45% 0px -45% 0px' }).observe(show);
+// shared-element page transition: the clicked cover becomes the next page's cover
+document.querySelectorAll('.sblock').forEach(b => b.addEventListener('click', () => {
+  const vis = matchMedia('(max-width: 900px)').matches ? b.querySelector('.sthumb') : document.querySelector(`.slide[data-id="${b.dataset.id}"]`);
+  if (!vis.classList.contains('sthumb')) { slides.forEach(s => { s.style.transition = 'none'; s.classList.toggle('on', s === vis); }); }
+  vis.style.viewTransitionName = 'cover'; b.querySelector('.pname').style.viewTransitionName = 'ptitle';
+}));
+addEventListener('pageshow', () => document.querySelectorAll('[style*="view-transition-name"]').forEach(el => el.style.viewTransitionName = ''));
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="fx.js"></script>
 </body>
 </html>
