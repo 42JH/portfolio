@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +18,7 @@
 </div></nav>
 
 <main id="app"></main>
+<dialog id="zoom" aria-label="확대 이미지"><img alt=""></dialog>
 
 <footer><div class="wrap"><span class="label">© 2026 Lee Jae Hun</span><a class="label" href="index.html#projects">← 전체 프로젝트</a></div></footer>
 
@@ -40,20 +40,27 @@ function evidence(e) {
   if (!e) return '';
   let body = '';
   if (e.type === 'bars') body = e.rows.map(r => `<div class="bar${r[2] ? ' on' : ''}"><div class="cap"><span>${esc(r[0])}</span><b>${r[1]}${e.unit}</b></div><div class="tr"><div class="fl" style="width:${Math.round(r[1] / e.max * 100)}%"></div></div></div>`).join('') + (e.foot ? `<p class="foot">${esc(e.foot)}</p>` : '');
+  if (e.type === 'pipes') body = e.rows.map(r => `<p class="plabel">${esc(r[0])}</p>${pipe(r[1])}`).join('');
   if (e.type === 'list') body = `<div class="rows">${e.rows.map(r => `<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`;
   if (e.type === 'flow') body = `<div class="flow">${e.rows.map(r => `<div${r[2] ? ' class="me"' : ''}>${esc(r[0])}${r[1] ? `<small>${esc(r[1])}</small>` : ''}</div>`).join('')}</div>`;
   return `<div class="ev"><span class="label">${esc(e.title)}</span>${body}</div>`;
 }
 
 const o = p.overview;
+// a clip plays muted in place of the cover image; reduced-motion users start it themselves
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cover = p.clip
+  ? `<video src="${p.clip}" poster="${p.cover}" controls muted loop playsinline${calm ? '' : ' autoplay'} aria-label="${esc(p.coverNote)}"></video>`
+  : `<img src="${p.cover}" alt="${esc(p.coverNote || p.name + ' 표지')}">`;
 document.getElementById('app').innerHTML = `
 <section class="d-hero"><div class="wrap">
   <a class="back" href="index.html#projects">← 전체 프로젝트</a>
   <div><span class="label">Project ${p.no} · ${esc(p.tag)}</span>${p.award ? ` <span class="pill">${esc(p.award)}</span>` : ''}</div>
   <h1 class="ptitle">${esc(p.name)}</h1>
   <p class="sub">${esc(p.title)}</p>
-  ${p.cover ? `<div class="cover"><img src="${p.cover}" alt="${esc(p.name)} 표지"></div>`
-    : `<div class="cover race"><img src="img/airsim_logo.webp" alt="대회 로고"><div><span class="label" style="color:#6b6a66">League final ranking · 278 teams</span><div style="height:12px"></div>${rank(p.ranking)}</div></div>`}
+  ${p.bg ? `<p class="why"><span class="label">Why</span>${esc(p.bg)}</p>` : ''}
+  <figure><div class="cover">${cover}</div>${p.coverNote ? `<figcaption>${esc(p.coverNote)}</figcaption>` : ''}</figure>
+  ${p.ranking ? `<div class="cover race"><img src="img/airsim_logo.webp" alt="대회 로고"><div><span class="label" style="color:#6b6a66">League final ranking · 278 teams</span><div style="height:12px"></div>${rank(p.ranking)}</div></div>` : ''}
   <div class="info">${p.info.map(r => `<div><span class="label">${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
   <div class="stats">${p.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
 </div></section>
@@ -66,9 +73,10 @@ document.getElementById('app').innerHTML = `
   ${o.why ? `<div class="cols">
       <div class="box rv"><span class="label">기술 선택 이유</span>${kv(o.why)}</div>
       ${o.mine ? `<div class="box rv"><span class="label">내가 맡은 일</span>${kv(o.mine)}</div>`
-        : `<figure class="box rv"><span class="label">Analysis example</span><img src="${o.figure[0]}" alt="" style="margin:0 auto;border-radius:10px;max-height:340px"><figcaption>${esc(o.figure[1])}</figcaption></figure>`}
+        : `<figure class="box rv"><span class="label">Analysis example</span><img src="${o.figure[0]}" alt="${esc(o.figure[1])}" style="margin:0 auto;border-radius:10px;max-height:340px"><figcaption>${esc(o.figure[1])}</figcaption></figure>`}
     </div>` : ''}
   ${o.shots ? `<div class="shots">${o.shots.map(s => `<figure><img src="${s[0]}" alt="${esc(s[1])} 화면" loading="lazy"><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div>` : ''}
+  ${p.video ? `<figure class="vid"><video src="${p.video[0]}" poster="${p.video[1]}" controls preload="none" playsinline aria-label="${esc(p.video[2])}"></video><figcaption>${esc(p.video[2])}</figcaption></figure>` : ''}
 </div></section>
 
 <section id="cases"><div class="wrap">
@@ -112,10 +120,16 @@ document.getElementById('app').innerHTML = `
 
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// click (or Enter/Space) on any figure image opens it full size; Esc or a click closes
+const zoom = document.getElementById('zoom'), zimg = zoom.firstElementChild;
+const enlarge = img => { zimg.src = img.currentSrc || img.src; zimg.alt = img.alt; zoom.showModal(); };
+document.querySelectorAll('#app figure img').forEach(img => {
+  img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', `${img.alt || '이미지'} 확대`);
+  img.addEventListener('click', () => enlarge(img));
+  img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge(img); } });
+});
+zoom.addEventListener('click', () => zoom.close());
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="fx.js"></script>
 </body>
 </html>
