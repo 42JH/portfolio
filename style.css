@@ -139,6 +139,8 @@ figure figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 figure figcaption b { display: block; color: var(--ink); font-size: 15px; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
 .shots img { border-radius: 10px; border: 1px solid var(--line); }
+.shots.wide { grid-template-columns: 1fr; gap: 28px; }
+.shots.wide img { width: 100%; }
 
 /* case */
 .case { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 3.5vw, 44px); }
@@ -428,7 +430,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .ev .pipe .ln { flex-basis: 12px; }
 /* image zoom (project.html) */
 figure img[role="button"] { cursor: zoom-in; }
-#zoom { border: 0; padding: 0; margin: auto; background: none; max-width: 96vw; max-height: 96vh; cursor: zoom-out; }
-#zoom::backdrop { background: rgba(0, 0, 0, .86); }
-#zoom img { max-width: 96vw; max-height: 96vh; border-radius: 8px; }
+#zoom { border: 0; padding: 0; margin: auto; background: none; width: 96vw; height: 96vh; max-width: none; max-height: none; cursor: zoom-out; }
+#zoom::backdrop { background: rgba(0, 0, 0, .9); }
+#zoom:focus { outline: none; } /* the dialog itself takes focus on open; Esc or a click closes it */
+/* fill the screen even when the source is smaller than it */
+#zoom img { width: 100%; height: 100%; object-fit: contain; }
 @media print { #zoom { display: none; } }
