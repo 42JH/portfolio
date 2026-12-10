@@ -421,6 +421,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .cover video { display: block; width: 100%; aspect-ratio: 16 / 9; }
 .vid { margin-top: 20px; }
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); background: var(--card2); }
+.vid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 16px; background: var(--card2); }
+@media print { .yt iframe { display: none; } }
 .lead { max-width: 760px; margin: -16px 0 28px; color: var(--muted); }
 /* before/after pipelines inside an evidence box */
 .ev .plabel { font-size: 14px; color: var(--muted); margin-bottom: 8px; }

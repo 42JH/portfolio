@@ -62,6 +62,7 @@ document.getElementById('app').innerHTML = `
   ${p.bg ? `<p class="why"><span class="label">Why</span>${esc(p.bg)}</p>` : ''}
   ${p.cover ? `<figure><div class="cover">${cover}</div>${p.coverNote ? `<figcaption>${esc(p.coverNote)}</figcaption>` : ''}</figure>` : ''}
   ${p.ranking ? `<div class="cover race"><img src="img/airsim_logo.webp" alt="대회 로고"><div><span class="label" style="color:#6b6a66">League final ranking · 278 teams</span><div style="height:12px"></div>${rank(p.ranking)}</div></div>` : ''}
+  ${p.yt ? `<figure class="vid yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt[0]}?start=${p.yt[1]}" title="${esc(p.yt[2])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>${esc(p.yt[2])}</figcaption></figure>` : ''}
   <div class="info">${p.info.map(r => `<div><span class="label">${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
   <div class="stats">${p.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
 </div></section>
