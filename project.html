@@ -62,7 +62,7 @@ document.getElementById('app').innerHTML = `
   ${p.bg ? `<p class="why"><span class="label">Why</span>${esc(p.bg)}</p>` : ''}
   ${p.cover ? `<figure><div class="cover">${cover}</div>${p.coverNote ? `<figcaption>${esc(p.coverNote)}</figcaption>` : ''}</figure>` : ''}
   ${p.ranking ? `<div class="cover race"><img src="img/airsim_logo.webp" alt="대회 로고"><div><span class="label" style="color:#6b6a66">League final ranking · 278 teams</span><div style="height:12px"></div>${rank(p.ranking)}</div></div>` : ''}
-  ${p.yt ? `<figure class="vid yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt[0]}?start=${p.yt[1]}" title="${esc(p.yt[2])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>${esc(p.yt[2])}</figcaption></figure>` : ''}
+  ${p.yt ? `<figure class="vid yt"><a class="yt-card" href="https://www.youtube.com/watch?v=${p.yt[0]}&t=${p.yt[1]}s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${p.yt[0]}/maxresdefault.jpg" alt="${esc(p.yt[2])}" loading="lazy"><span class="yt-play">▶ YouTube에서 보기</span></a><figcaption>${esc(p.yt[2])}</figcaption></figure>` : ''}
   <div class="info">${p.info.map(r => `<div><span class="label">${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
   <div class="stats">${p.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
 </div></section>
@@ -126,7 +126,7 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 // click (or Enter/Space) on any figure image opens it full size; Esc or a click closes
 const zoom = document.getElementById('zoom'), zimg = zoom.firstElementChild;
 const enlarge = img => { zimg.src = img.currentSrc || img.src; zimg.alt = img.alt; zoom.showModal(); };
-document.querySelectorAll('#app figure img').forEach(img => {
+document.querySelectorAll('#app figure img:not(a img)').forEach(img => {
   img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', `${img.alt || '이미지'} 확대`);
   img.addEventListener('click', () => enlarge(img));
   img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge(img); } });
