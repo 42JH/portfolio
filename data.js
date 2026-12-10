@@ -6,7 +6,7 @@ window.PROJECTS = [
     cover: null, award: '전국 우승 · 278팀',
     info: [['기간', '2026.05 ~ 07 (5주)'], ['역할', '3인 팀 팀장, 주행 알고리즘 전담'], ['기여', '서버 제출 122회, 로컬 테스트 200회+'], ['스택', 'Python, Microsoft AirSim']],
     stats: [['1st / 278', '타임어택 리그 (278팀)'], ['전국 우승', '상위 8팀 결승 토너먼트']],
-    yt: ['6rt5BHL1fmI', 4419, 'SSAFY 공식 유튜브의 싸피레이스 전국 결선 방송. 우리 팀이 우승한 결선이며, 1시간 13분 39초부터 재생됩니다.'],
+    yt: ['6rt5BHL1fmI', 4419, '싸피레이스 전국 결선 방송 (SSAFY 유튜브)'],
     ranking: [['1', 'Error모르겠다직진 (우리 팀)', '03:23.65'], ['2', 'NULL 향해 달려', '03:26.18'], ['3', '길이 Null Null 하네~', '03:29.39']],
     overview: {
       lead: '시뮬레이터에서 도로, 위치, 장애물 정보를 받아 스스로 달리는 주행 알고리즘을 구현했습니다.',
@@ -15,9 +15,9 @@ window.PROJECTS = [
               ['사고 복구', '충돌이나 스핀을 감지하면 후진으로 빠져나오고, 일정 시간 진행이 없으면 저속 모드로 완주하도록 했습니다.']],
       note: '구현에는 AI 코딩 도구를 활용했고, 파라미터를 바꿀 때마다 결과와 채택 여부를 코드 주석으로 기록했습니다.',
       shotsWide: true,
-      shots: [['img/airsim_speed.webp', '교차로 회전 전 감속. 오른쪽 아래 숫자가 속도로, 직선 188km/h에서 교차로 앞 141km/h, 회전 시작 시 55km/h로 줄였습니다.'],
-              ['img/airsim_obstacle.webp', '도로에 놓인 상자 장애물 사이의 빈 통로를 골라 통과하는 장면 (약 1초 간격)'],
-              ['img/airsim_battle.webp', '대전 주행의 출발과 완주. 화면마다 왼쪽은 상대 차량, 오른쪽은 우리 팀(빨간 차) 시점이며, 우리 팀이 03:26.64로 먼저 완주했습니다.']]
+      shots: [['img/airsim_speed.webp', '교차로 앞 감속 · 188 → 141 → 55km/h'],
+              ['img/airsim_obstacle.webp', '상자 장애물 사이로 통과'],
+              ['img/airsim_battle.webp', '대전 주행 출발과 완주 · 왼쪽 상대, 오른쪽 우리 팀(빨간 차)']]
     },
     cases: [
       { title: '대전 주행 Timeout 문제',
@@ -85,7 +85,7 @@ window.PROJECTS = [
     id: 'sia', color: '#7b8cff', no: '03', name: 'SIA', tag: '멀티모달 · 음성',
     title: '사용자가 보고 있는 화면 위치까지 파악해 PC를 조작하는 데스크톱 AI 비서',
     bg: '기존 음성 비서는 말은 알아듣지만 화면은 보지 못합니다. 기사를 보며 "이거 요약해줘"라고 하면 어떤 기사인지 되묻습니다.',
-    cover: 'img/sia_cover.webp', thumb: 'img/sia_banner.webp', clip: 'img/sia_cover.mp4', coverNote: '기사를 보며 말로 요약과 저장을 시키는 장면 (시연 영상 중 18초, 소리를 끈 채 재생)', award: null,
+    cover: 'img/sia_cover.webp', thumb: 'img/sia_banner.webp', clip: 'img/sia_cover.mp4', coverNote: '기사를 보며 말로 요약·저장 (시연 영상 18초)', award: null,
     video: ['img/sia_demo.mp4', 'img/sia_demo.webp', '시연 영상 전체 (1분 54초)'],
     info: [['기간', '2026.08 ~ 09 (7주)'], ['역할', 'AI 담당 (3인), 최종 발표'], ['기여', 'Jira 이슈 346건 중 105건'], ['스택', 'PyTorch, mediapipe, faster-whisper, Gemini']],
     stats: [['156px', '시선 오차 (228px에서)'], ['24/27', 'LLM 없이 처리한 명령'], ['0/19', '미실행 원인 제거']],
@@ -137,7 +137,7 @@ window.PROJECTS = [
     id: 'dva', color: '#2ec4a6', no: '04', name: 'Dver·Dva', tag: 'AI 품질 · 웹',
     title: '전화로 택배를 접수하는 AI 상담가와 운영자용 관리자 웹',
     bg: '택배 접수는 대부분 앱이나 웹에서 이뤄져, 화면 조작이 익숙하지 않은 사람에게는 접수부터 어렵습니다. 디버(Dver)의 기업 연계 과제로, 전화 통화만으로 택배를 접수하는 서비스를 만들었습니다.',
-    cover: 'img/dva_intro.webp', thumb: 'img/dva_cover.webp', clip: 'img/dva_intro.mp4', coverNote: '서비스 소개 영상 (53초, 소리를 끈 채 재생)', award: '디버(Dver) 기업 연계',
+    cover: 'img/dva_intro.webp', thumb: 'img/dva_cover.webp', clip: 'img/dva_intro.mp4', coverNote: '서비스 소개 영상 (53초)', award: '디버(Dver) 기업 연계',
     info: [['기간', '2026.10 ~ 11 (6주)'], ['역할', '6인 팀, 관리자 웹 리드'], ['기여', 'MR 752건 중 288건'], ['스택', 'React, TypeScript, Nginx, Python']],
     stats: [['96%', '고객 불만 판정 정밀도'], ['10개', '자동 테스트 시나리오']],
     overview: {
