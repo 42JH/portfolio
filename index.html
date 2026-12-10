@@ -6,7 +6,7 @@
 <title>이재훈 · AI Engineer</title>
 <meta name="description" content="AI 엔지니어 이재훈의 포트폴리오. AirSim Racing 전국 우승, MODERA, SIA, Dver·Dva.">
 <meta property="og:title" content="이재훈 · AI Engineer">
-<meta property="og:description" content="수치를 믿기 전에 측정 기준부터 확인합니다. AI가 만든 결과도 평가셋과 로그로 확인한 뒤 채택합니다.">
+<meta property="og:description" content="반복되는 일을 AI로 덜어냅니다. 문제를 발견하고, 빠르게 해결합니다.">
 <meta property="og:image" content="img/sia_banner.webp">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -26,13 +26,13 @@
   <p class="who"><span>AI Engineer</span></p>
   <div class="hero-main">
     <div class="hero-left">
-      <h1 class="mega">
-        <span class="line"><span class="in">수치를 믿기 전에</span></span>
-        <span class="line"><span class="in">측정 기준부터</span></span>
-        <span class="line accent"><span class="in">확인합니다.</span></span>
+      <h1 class="mega" aria-label="반복되는 일을 AI로 덜어냅니다.">
+        <span class="line"><span class="in">반복되는</span></span>
+        <span class="line"><span class="in"><span class="typer" id="typer">스크린샷 정리를</span><span class="tcaret"></span></span></span>
+        <span class="line"><span class="in accent">AI로 덜어냅니다.</span></span>
       </h1>
-      <p class="slogan">AI가 만든 결과도 평가셋과 로그로 확인한 뒤 채택합니다.</p>
-      <p class="desc">라벨러 일치율이 58.9%인 것을 확인하고 평가 데이터를 다시 만들었고, 테스트는 통과했지만 실제로는 실패한 통화를 찾아 샘플 검수를 추가했습니다.</p>
+      <p class="slogan">문제를 발견하고, 빠르게 해결합니다.</p>
+      <p class="desc">반복되는 작업을 발견하고, AI를 활용해 구현한 뒤, 실제 사용 과정에서 검증하고 개선합니다.</p>
       <div class="cta"><a class="btn solid" href="#projects">프로젝트 보기</a><a class="btn" href="https://github.com/42JH" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
   </div>
@@ -163,6 +163,19 @@ $('skills').innerHTML = SKILLS.map(([g, items]) => `<div><span class="label">${g
   `<li><span class="ic"><img src="img/skills/${ic}.svg" alt=""></span><b>${n}</b><span class="lv" data-lv="${lv}" title="${LV[lv]}" aria-label="숙련도 ${lv}/3, ${LV[lv]}"><i></i><i></i><i></i></span></li>`).join('')}</ul></div>`).join('');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// hero: the example word is erased and retyped in that project's color
+const EX = [['modera', '스크린샷 정리를'], ['sia', 'PC 조작을'], ['dva', '테스트 전화를']].map(([id, word]) => ({ word, color: PROJECTS.find(p => p.id === id).color }));
+const typer = $('typer');
+typer.style.color = EX[0].color;
+if (!calm) (async () => {
+  const typeInto = async (el, txt, ms) => { for (const ch of txt) { el.textContent += ch; await wait(ms); } };
+  for (let i = 0; ; ) {
+    await wait(3200);
+    for (let t = typer.textContent; t.length; t = t.slice(0, -1)) { typer.textContent = t.slice(0, -1); await wait(25); }
+    i = (i + 1) % EX.length; typer.style.color = EX[i].color; await wait(200);
+    await typeInto(typer, EX[i].word, 50);
+  }
+})();
 
 // workflow: the orchestration loop plays once the diagram scrolls into view, then repeats
 {
