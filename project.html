@@ -60,7 +60,7 @@ document.getElementById('app').innerHTML = `
   <h1 class="ptitle">${esc(p.name)}</h1>
   <p class="sub">${esc(p.title)}</p>
   ${p.bg ? `<p class="why"><span class="label">Why</span>${esc(p.bg)}</p>` : ''}
-  <figure><div class="cover">${cover}</div>${p.coverNote ? `<figcaption>${esc(p.coverNote)}</figcaption>` : ''}</figure>
+  ${p.cover ? `<figure><div class="cover">${cover}</div>${p.coverNote ? `<figcaption>${esc(p.coverNote)}</figcaption>` : ''}</figure>` : ''}
   ${p.ranking ? `<div class="cover race"><img src="img/airsim_logo.webp" alt="대회 로고"><div><span class="label" style="color:#6b6a66">League final ranking · 278 teams</span><div style="height:12px"></div>${rank(p.ranking)}</div></div>` : ''}
   <div class="info">${p.info.map(r => `<div><span class="label">${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
   <div class="stats">${p.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>

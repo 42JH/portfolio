@@ -52,6 +52,8 @@ section { padding: clamp(72px, 12vh, 128px) 0; border-top: 1px solid var(--line)
 /* project cards */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.race-thumb { height: 100%; display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; padding: 22px; background: #f3f0fa; color: #0b0b0c; }
+.race-thumb img { width: 96px; border-radius: 8px; }
 table.rank { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border-radius: 8px; overflow: hidden; }
 table.rank td { padding: 8px 10px; border-bottom: 1px solid #ebe8f2; }
 table.rank tr:last-child td { border-bottom: 0; }
@@ -205,7 +207,7 @@ figure figcaption b { display: block; color: var(--ink); font-size: 15px; }
   .shots { grid-template-columns: 1fr; }
   .mini-row { flex-direction: column; align-items: flex-start; }
 }
-@media screen and (max-width: 520px) { .sk-grid { grid-template-columns: 1fr; } .steps > div { grid-template-columns: 1fr; gap: 4px; } }
+@media screen and (max-width: 520px) { .sk-grid { grid-template-columns: 1fr; } .steps > div { grid-template-columns: 1fr; gap: 4px; } .race-thumb { grid-template-columns: 1fr; } .race-thumb img { display: none; } }
 .mini-row b { display: block; margin: 4px 0 2px; }
 
 /* ---------- floating nav ---------- */
@@ -282,6 +284,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .slide.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .slide { transform: none; transition: opacity .3s ease; } }
 .slide img.bg, .sthumb img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+.slide .race-thumb, .sthumb .race-thumb { position: absolute; inset: 0; }
 .slide img.fg, .sthumb img.fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .sblock { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 78vh; padding: 40px 0; border-top: 1px solid var(--line); }
 .sblock:first-child { border-top: 0; }
@@ -414,7 +417,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .d-hero .why { max-width: 760px; margin-top: 18px; color: var(--muted); }
 .d-hero .why .label { display: block; margin-bottom: 4px; color: var(--accent); }
 .cover video { display: block; width: 100%; aspect-ratio: 16 / 9; }
-.cover.race { margin-top: 20px; }
 .vid { margin-top: 20px; }
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); background: var(--card2); }
 .lead { max-width: 760px; margin: -16px 0 28px; color: var(--muted); }
