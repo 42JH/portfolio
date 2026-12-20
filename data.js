@@ -198,3 +198,13 @@ window.PROJECTS = [
     links: [['GitHub', 'https://github.com/42JH/DVA#readme']]
   }
 ];
+
+// skills: [name, icon file in img/skills (brand color baked in), level 1-3]; index.html and pdf.html both read this
+window.SKILLS = [
+  ['AI', [['Python', 'python', 3], ['Gemini API', 'googlegemini', 3], ['OpenAI API', 'openai', 2], ['PyTorch', 'pytorch', 2], ['mediapipe', 'mediapipe', 2], ['faster-whisper', 'openai', 3]]],
+  ['Search · Data', [['OpenSearch', 'opensearch', 3], ['bge-m3 임베딩', 'huggingface', 2], ['PostgreSQL', 'postgresql', 2], ['SQLite', 'sqlite', 2]]],
+  ['Web', [['React', 'react', 3], ['TypeScript', 'typescript', 2], ['FastAPI', 'fastapi', 2], ['Vue', 'vuedotjs', 2], ['Django', 'django', 2]]],
+  ['DevOps · ETC', [['C', 'c', 2], ['Docker', 'docker', 2], ['Jenkins', 'jenkins', 2], ['Nginx', 'nginx', 2], ['AWS', 'amazonwebservices', 2]]],
+  ['AI Coding', [['Claude Code', 'claude', 3], ['Codex', 'openai', 3], ['Orca 멀티 에이전트', 'orca', 3]]],
+  ['Collaboration', [['GitHub · GitLab', 'github', 3], ['Jira', 'jira', 3], ['Postman', 'postman', 2], ['Figma', 'figma', 2], ['Notion', 'notion', 2]]]
+];

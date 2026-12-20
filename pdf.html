@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이재훈 포트폴리오 (PDF)</title>
+<!--
+  PDF 포트폴리오 원본. 내용은 data.js(PROJECTS, SKILLS)에서 읽으므로 사이트를 고치면 다시 뽑기만 하면 된다.
+  뽑기: chrome --headless=new --allow-file-access-from-files --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=Portfolio_LeeJaehun.pdf pdf.html
+  (--allow-file-access-from-files: 사진 캡처를 JPEG로 바꿔 넣어 PDF 용량을 줄이는 데 필요. 없으면 원본 그대로 들어가 용량만 커진다)
+  넘친 쪽이 있으면 화면에 빨간 테두리와 함께 body[data-overflow]에 쪽 번호가 남는다.
+-->
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  :root { --bg: #0b0b0c; --card: #141416; --card2: #1b1b1e; --ink: #edece7; --muted: #92918b; --dim: #5c5b57; --line: rgba(237,236,231,.1); --accent: #ff5a1f;
+          --sans: "Pretendard", "Pretendard Variable", "Noto Sans KR", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { color: var(--ink); font-family: var(--sans); font-size: 19px; line-height: 1.6; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .slide { width: 1600px; height: 900px; position: relative; overflow: hidden; padding: 72px 96px 84px; break-after: page; display: flex; flex-direction: column; gap: 26px;
+           background: radial-gradient(1200px 600px at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%), var(--bg); }
+  .slide.ovf { outline: 6px solid red; outline-offset: -6px; }
+  .label { font-family: var(--mono); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .foot { position: absolute; left: 96px; right: 96px; bottom: 32px; display: flex; justify-content: space-between; }
+  .foot .label { font-size: 12px; color: var(--dim); }
+  h2 { font-size: 34px; letter-spacing: -.03em; line-height: 1.25; display: flex; gap: 16px; align-items: baseline; }
+  h2 .no { font-family: var(--mono); font-size: 20px; color: var(--accent); font-weight: 600; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }
+  .box > .label { display: block; margin-bottom: 12px; }
+  .acc { color: var(--accent); }
+  .grow { flex: 1; min-height: 0; }
+
+  /* cover */
+  .cover { flex-direction: row; padding: 0; }
+  .cover .l { flex: 1; padding: 96px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+  .cover h1 { font-size: 150px; letter-spacing: -.05em; line-height: 1; }
+  .cover .slogan { font-size: 54px; font-weight: 800; letter-spacing: -.04em; line-height: 1.25; }
+  .cover .ct { display: flex; gap: 34px; color: var(--muted); font-size: 20px; }
+  .cover .stripes { display: flex; }
+  .cover .stripes a { width: 92px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 40px; }
+  .cover .stripes span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--mono); font-size: 15px; letter-spacing: .14em; color: #0b0b0c; font-weight: 600; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; flex: 1; }
+  .about .me img { width: 180px; border-radius: 14px; margin-bottom: 22px; }
+  .about .me b { font-size: 34px; display: block; margin-bottom: 18px; }
+  .about .me p { font-size: 17px; color: var(--muted); }
+  .about .me p span { display: inline-block; width: 64px; color: var(--dim); font-family: var(--mono); font-size: 13px; }
+  .statement { font-size: 38px; font-weight: 800; letter-spacing: -.035em; line-height: 1.4; margin-bottom: 40px; }
+  .statement em { font-style: normal; color: var(--accent); }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  ul.li { list-style: none; display: grid; gap: 14px; }
+  ul.li b { display: block; font-size: 18px; }
+  ul.li span { display: block; font-size: 15px; color: var(--muted); line-height: 1.5; }
+
+  /* skills */
+  .legend { display: flex; gap: 30px; font-size: 15px; color: var(--muted); }
+  .legend b { color: var(--ink); margin: 0 8px; }
+  .lv { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .lv i { width: 16px; height: 7px; border-radius: 3px; background: var(--accent); }
+  .lv[data-lv="1"] i:nth-child(n+2), .lv[data-lv="2"] i:nth-child(3) { background: rgba(237,236,231,.14); }
+  .skgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; }
+  .skgrid ul { list-style: none; display: grid; gap: 10px; }
+  .skgrid li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 12px; font-size: 17px; }
+  .skgrid li img { width: 22px; height: 22px; }
+
+  /* project index */
+  .pcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; flex: 1; }
+  .pcard { border-radius: 18px; padding: 30px 28px; color: #0b0b0c; display: flex; flex-direction: column; gap: 12px; }
+  .pcard .label { color: rgba(0,0,0,.6); }
+  .pcard b { font-size: 40px; letter-spacing: -.04em; line-height: 1.05; }
+  .pcard p { font-size: 17px; font-weight: 600; line-height: 1.45; }
+  .pcard .meta { margin-top: auto; font-size: 15px; font-weight: 500; opacity: .75; }
+  .pcard .pg { font-family: var(--mono); font-size: 40px; font-weight: 600; align-self: flex-end; }
+
+  /* project title */
+  .ptop { display: grid; grid-template-columns: 1fr 760px; gap: 56px; flex: 1; min-height: 0; }
+  .pname { font-size: 104px; letter-spacing: -.05em; line-height: 1; color: var(--accent); margin: 10px 0 18px; }
+  .ptitle { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.35; text-wrap: balance; }
+  h2, .lead, .statement { text-wrap: balance; }
+  .pill { display: inline-block; margin-top: 18px; padding: 4px 14px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); font-size: 16px; font-weight: 700; }
+  .stats { display: flex; gap: 40px; margin-top: 34px; }
+  .stats b { display: block; font-size: 50px; letter-spacing: -.04em; line-height: 1.1; color: var(--accent); }
+  .stats span { font-size: 15px; color: var(--muted); }
+  .pimg { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); align-self: center; }
+  .pimg img { width: 100%; }
+  .info { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .info span:last-child { display: block; font-size: 17px; margin-top: 4px; }
+  .race { background: #ece9e2; color: #111; padding: 34px; display: grid; grid-template-columns: 150px 1fr; gap: 30px; align-items: center; }
+  table.rank { border-collapse: collapse; width: 100%; font-size: 17px; }
+  table.rank td { padding: 10px 6px; border-bottom: 1px solid rgba(0,0,0,.1); }
+  table.rank tr.me td { color: #d9480f; font-weight: 800; }
+  table.rank td:last-child { text-align: right; font-family: var(--mono); }
+
+  /* overview */
+  .pipe { display: flex; align-items: center; gap: 0; }
+  .pipe .n { flex: 1; text-align: center; padding: 16px 10px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); font-weight: 700; font-size: 18px; }
+  .pipe .n small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .pipe .n.me { background: var(--accent); color: #0b0b0c; }
+  .pipe .n.me small { color: rgba(0,0,0,.65); }
+  .pipe .ln { width: 28px; height: 2px; background: var(--dim); flex: none; }
+  .lead { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .parts h4 { font-size: 21px; margin-bottom: 6px; }
+  .parts h4 i { font-style: normal; font-family: var(--mono); color: var(--accent); margin-right: 10px; }
+  .parts p, .kv span, .box p { font-size: 16px; color: #c9c8c2; line-height: 1.6; }
+  ul.kv { list-style: none; display: grid; gap: 12px; }
+  ul.kv b { display: block; font-size: 17px; color: var(--accent); }
+  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; min-height: 0; }
+  .shots img { height: 250px; object-fit: cover; object-position: top; }
+  figure img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .figbox img { max-height: 300px; width: auto; margin: 0 auto; }
+
+  /* case */
+  .steps { display: grid; grid-template-columns: 1fr 1fr 1fr 1.05fr; gap: 16px; }
+  .steps .box p { color: var(--ink); font-size: 17px; }
+  .res { background: color-mix(in srgb, var(--accent) 13%, var(--card)); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .res b { display: block; font-size: 38px; letter-spacing: -.035em; line-height: 1.15; color: var(--accent); margin-bottom: 8px; }
+  .res p { color: var(--ink) !important; }
+  .side { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; min-height: 0; align-items: start; }
+  .side .tall { align-self: stretch; }
+  .label.ko { font-family: var(--sans); letter-spacing: .02em; font-weight: 600; }
+  .bar { margin-bottom: 14px; }
+  .bar .cap { display: flex; justify-content: space-between; font-size: 16px; color: var(--muted); }
+  .bar .cap b { color: var(--ink); }
+  .bar .tr { height: 10px; border-radius: 5px; background: rgba(237,236,231,.08); margin-top: 6px; }
+  .bar .fl { height: 100%; border-radius: 5px; background: var(--dim); }
+  .bar.on .fl { background: var(--accent); }
+  .bar.on .cap { color: var(--ink); }
+  .bar.on .cap b { color: var(--accent); }
+  .efoot { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .rows div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .rows span { color: var(--muted); }
+  .flow { display: grid; gap: 8px; }
+  .flow div { padding: 9px 14px; border-radius: 10px; background: var(--card2); font-weight: 700; font-size: 16px; }
+  .flow div small { font-weight: 500; color: var(--muted); margin-left: 10px; font-size: 14px; }
+  .flow div.me { background: var(--accent); color: #0b0b0c; }
+  .flow div.me small { color: rgba(0,0,0,.65); }
+  .plabel { font-size: 15px; color: var(--muted); margin: 6px 0 8px; }
+  .side .pipe .n { font-size: 15px; padding: 10px 6px; }
+  .side .pipe .n small { font-size: 12px; }
+  .side .pipe .ln { width: 14px; }
+  .log { font-family: var(--mono); font-size: 15px; line-height: 1.7; white-space: pre-line; color: #c9c8c2; }
+  .log em { font-style: normal; color: var(--accent); }
+  .wide img { max-height: 220px; width: 100%; object-fit: cover; object-position: center; }
+  .tall { display: flex; flex-direction: column; min-height: 0; }
+  .tall img { flex: 1; min-height: 0; width: 100%; object-fit: contain; border: 0; }
+  .demo { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; }
+  .demo .arrow { font-size: 40px; color: var(--accent); }
+  .demo figcaption b { display: block; color: var(--ink); font-size: 18px; }
+
+  /* retro / end */
+  .retro .n { font-family: var(--mono); font-size: 34px; color: var(--accent); font-weight: 600; }
+  .retro h4 { font-size: 22px; margin: 8px 0 10px; letter-spacing: -.02em; }
+  .perf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .perf b { display: block; font-size: 34px; color: var(--accent); letter-spacing: -.03em; }
+  .links { display: flex; gap: 14px; }
+  .btn { display: inline-flex; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; font-size: 16px; font-weight: 600; }
+  .end { justify-content: center; }
+  .end .statement { font-size: 52px; max-width: 1200px; }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script src="data.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SITE = 'https://42jh.github.io/portfolio/';
+const P = window.PROJECTS, SK = window.SKILLS;
+const lv = n => `<span class="lv" data-lv="${n}"><i></i><i></i><i></i></span>`;
+const kv = rows => `<ul class="kv">${rows.map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul>`;
+const pipe = nodes => `<div class="pipe">${nodes.map(n => `<div class="n${n[2] ? ' me' : ''}">${esc(n[0])}<small>${esc(n[1])}</small></div>`).join('<span class="ln"></span>')}</div>`;
+const rank = rows => `<table class="rank">${rows.map((r, k) => `<tr${k ? '' : ' class="me"'}><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</table>`;
+function evidence(e) {
+  if (!e) return '';
+  let b = '';
+  if (e.type === 'bars') b = e.rows.map(r => `<div class="bar${r[2] ? ' on' : ''}"><div class="cap"><span>${esc(r[0])}</span><b>${r[1]}${e.unit}</b></div><div class="tr"><div class="fl" style="width:${Math.round(r[1] / e.max * 100)}%"></div></div></div>`).join('') + (e.foot ? `<p class="efoot">${esc(e.foot)}</p>` : '');
+  if (e.type === 'pipes') b = e.rows.map(r => `<p class="plabel">${esc(r[0])}</p>${pipe(r[1])}`).join('');
+  if (e.type === 'list') b = `<div class="rows">${e.rows.map(r => `<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`;
+  if (e.type === 'flow') b = `<div class="flow">${e.rows.map(r => `<div${r[2] ? ' class="me"' : ''}>${esc(r[0])}${r[1] ? `<small>${esc(r[1])}</small>` : ''}</div>`).join('')}</div>`;
+  return `<div class="box"><span class="label">${esc(e.title)}</span>${b}</div>`;
+}
+
+// slides: [section label for footer, accent color, html]
+const S = [];
+const ORANGE = '#ff5a1f';
+S.push(['', ORANGE, `<div class="slide cover">
+  <div class="l">
+    <span class="label">2026 Portfolio</span>
+    <h1>이재훈</h1>
+    <p class="slogan">직접 써 보고,<br><span class="acc">원인부터 고칩니다.</span></p>
+    <div class="ct"><span>h202407@gmail.com</span><span>010-3185-5358</span><a href="https://github.com/42JH">github.com/42JH</a><a href="${SITE}">42jh.github.io/portfolio</a></div>
+  </div>
+  <div class="stripes">${P.map(p => `<a href="#p-${p.id}" style="background:${p.color}"><span>${p.no} ${esc(p.name)}</span></a>`).join('')}</div>
+</div>`]);
+
+// keep in sync with index.html #about
+S.push(['About', ORANGE, `<div class="slide">
+  <h2><span class="no">01</span>About</h2>
+  <div class="about">
+    <div class="me"><img src="img/profile.webp" alt="프로필 사진"><b>이재훈</b>
+      <p><span>MAIL</span>h202407@gmail.com<br><span>PHONE</span>010-3185-5358<br><span>GITHUB</span><a href="https://github.com/42JH">github.com/42JH</a><br><span>WEB</span><a href="${SITE}">42jh.github.io/portfolio</a></p></div>
+    <div>
+      <p class="statement">개발이 매력적인 이유는, 누군가의 <em>불편</em>을 <em>실제로 쓰이는 서비스</em>로 바꾸는 가장 직접적인 방법이기 때문입니다.</p>
+      <div class="cols3">
+        <div class="box"><span class="label">Education</span><ul class="li">
+          <li><b>삼성 청년 SW·AI 아카데미 (SSAFY)</b><span>삼성전자가 운영하는 1년 과정의 SW·AI 개발자 교육</span></li>
+          <li><b>42경산</b><span>Common Core (C/C++)</span></li></ul></div>
+        <div class="box"><span class="label">Awards</span><ul class="li">
+          <li><b>자율주행 레이싱 대회 전국 우승</b><span>278팀 참가</span></li>
+          <li><b>팀 프로젝트 우수상 (1위)</b><span>MODERA, 삼성전자 수여</span></li>
+          <li><b>교육과정 성적우수상</b><span>1학기 종합성적 2등</span></li></ul></div>
+        <div class="box"><span class="label">Activity</span><ul class="li">
+          <li><b>알고리즘 · CS 스터디</b><span>스터디장 (5인, 6개월)<br>SSAFY 우수 스터디 4회 선정<br><a href="https://solved.ac/wogns5358">solved.ac 풀이 기록 ↗</a></span></li>
+          <li><b>IT-doc</b><span>Django, Vue 기반 병원 추천 웹</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>`]);
+
+S.push(['Skills', ORANGE, `<div class="slide">
+  <h2><span class="no">02</span>프로젝트에서 직접 사용한 기술</h2>
+  <div class="legend"><span>${lv(3)}<b>능숙</b>프로젝트에서 주도적으로 사용하며 문제를 해결함</span><span>${lv(2)}<b>활용 가능</b>프로젝트 기능 구현에 직접 사용함</span><span>${lv(1)}<b>사용 경험</b>학습 · 실습에서 사용함</span></div>
+  <div class="skgrid">${SK.map(([g, items]) => `<div class="box"><span class="label">${esc(g)}</span><ul>${items.map(([n, ic, l]) => `<li><img src="img/skills/${ic}.svg" alt=""><span>${esc(n)}</span>${lv(l)}</li>`).join('')}</ul></div>`).join('')}</div>
+</div>`]);
+
+const indexAt = S.length;
+S.push(null); // project index, filled once page numbers are known
+const startPage = {};
+
+P.forEach(p => {
+  const o = p.overview, tag = `${p.no} ${p.name}`, C = p.color;
+  startPage[p.id] = S.length + 1;
+  const cover = p.ranking
+    ? `<div class="pimg race"><img src="img/airsim_logo.webp" alt="대회 로고"><div><span class="label" style="color:#6b6a66">League final ranking · 278 teams</span>${rank(p.ranking)}</div></div>`
+    : `<div class="pimg"><img src="${p.thumb || p.cover}" alt="${esc(p.name)} 표지"></div>`;
+  S.push([tag, C, `<div class="slide" id="p-${p.id}">
+    <div class="ptop">
+      <div><span class="label">Project ${p.no} · ${esc(p.tag)}</span>
+        <h1 class="pname">${esc(p.name)}</h1>
+        <p class="ptitle">${esc(p.title)}</p>
+        ${p.award ? `<span class="pill">${esc(p.award)}</span>` : ''}
+        <div class="stats">${p.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
+      </div>
+      ${cover}
+    </div>
+    ${p.bg ? `<p class="box" style="padding:16px 22px"><span class="label" style="margin-right:14px">Why</span>${esc(p.bg)}</p>` : ''}
+    <div class="info">${p.info.map(r => `<div><span class="label">${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
+  </div>`]);
+
+  const right = o.mine ? `<div class="box"><span class="label">${esc(o.mineTitle || '내가 맡은 일')}</span>${kv(o.mine)}</div>`
+    : o.figure ? `<figure class="box figbox"><span class="label">Analysis example</span><img src="${o.figure[0]}" alt=""><figcaption>${esc(o.figure[1])}</figcaption></figure>` : '';
+  S.push([tag, C, `<div class="slide">
+    <h2><span class="no">01</span>프로젝트 개요</h2>
+    ${o.pipe ? pipe(o.pipe) : ''}
+    ${o.lead ? `<p class="lead">${esc(o.lead)}</p>` : ''}
+    ${o.parts ? `<div class="cols3 parts">${o.parts.map((x, k) => `<div class="box"><h4><i>${'ABC'[k]}</i>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join('')}</div>${o.note ? `<p style="color:var(--muted);font-size:16px">${esc(o.note)}</p>` : ''}` : ''}
+    ${o.why ? `<div class="cols2"><div class="box"><span class="label">${esc(o.whyTitle || '기술 선택 이유')}</span>${kv(o.why)}</div>${right}</div>` : ''}
+    ${o.shots ? `<div class="shots grow">${o.shots.map(s => `<figure><img src="${s[0]}" alt=""><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div>` : ''}
+  </div>`]);
+
+  p.cases.forEach((c, k) => {
+    const no = `02-${k + 1}`;
+    const shots = c.shots || [];
+    const tall = shots.filter(s => /result/.test(s[0])), wide = shots.filter(s => !/result/.test(s[0]));
+    S.push([tag, C, `<div class="slide">
+      <h2><span class="no">${no}</span>${esc(c.title)}</h2>
+      <div class="steps">
+        <div class="box"><span class="label">Problem</span><p>${esc(c.problem)}</p></div>
+        <div class="box"><span class="label">Cause</span><p>${esc(c.cause)}</p></div>
+        <div class="box"><span class="label">Solution</span><p>${esc(c.solution)}</p></div>
+        <div class="box res"><span class="label">Result</span><b>${esc(c.result[0])}</b><p>${esc(c.result[1])}</p></div>
+      </div>
+      <div class="side grow">
+        ${evidence(c.evidence)}
+        ${c.log ? `<div class="box"><span class="label">Log</span><div class="log">${c.log}</div></div>` : ''}
+        ${c.why ? `<div class="box"><span class="label">${esc(c.whyLabel || 'Why')}</span><p>${esc(c.why)}</p></div>` : ''}
+        ${tall.map(s => `<figure class="box tall"><img src="${s[0]}" alt=""><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}
+      </div>
+      ${wide.map(s => `<figure class="wide"><img src="${s[0]}" alt=""><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}
+    </div>`]);
+    if (c.demo) S.push([tag, C, `<div class="slide">
+      <h2><span class="no">${no}</span>"이거 저장해줘" 실제 동작</h2>
+      <div class="demo grow">${[c.demo.a, c.demo.b].map(d => `<figure><img src="${d[0]}" alt=""><figcaption><b>${esc(d[1])}</b>${esc(d[2])}</figcaption></figure>`).join('<span class="arrow">→</span>')}</div>
+      <div class="box"><span class="label">Why</span><p>${esc(c.demo.note)}</p></div>
+    </div>`]);
+  });
+
+  const links = [[`${p.name} 상세 페이지`, `${SITE}project.html?p=${p.id}`], ...p.links];
+  if (p.yt) links.push(['결선 방송 (YouTube)', `https://www.youtube.com/watch?v=${p.yt[0]}&t=${p.yt[1]}s`]);
+  S.push([tag, C, `<div class="slide">
+    <h2><span class="no">03</span>회고</h2>
+    <div class="cols3 retro">${p.retro.map((r, k) => `<div class="box"><span class="n">0${k + 1}</span><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div>`).join('')}</div>
+    ${p.next ? `<div class="box"><span class="label">Next</span><p>${esc(p.next)}</p></div>` : ''}
+    ${p.perf ? `<div class="box"><span class="label">${esc(p.perf.title)}</span><div class="perf">${p.perf.rows.map(r => `<div><b>${esc(r[0])}</b><span style="color:var(--muted);font-size:16px">${esc(r[1])}</span></div>`).join('')}</div></div>` : ''}
+    <div class="links" style="margin-top:auto">${links.map(l => `<a class="btn" href="${l[1]}">${esc(l[0])} ↗</a>`).join('')}</div>
+  </div>`]);
+});
+
+S[indexAt] = ['Projects', ORANGE, `<div class="slide">
+  <h2><span class="no">03</span>이런 것들을 만들었습니다</h2>
+  <div class="pcards">${P.map(p => `<a class="pcard" href="#p-${p.id}" style="background:${p.color}">
+    <span class="label">Project ${p.no}</span><b>${esc(p.name)}</b><p>${esc(p.title)}</p>
+    <span class="meta">${esc(p.info.find(r => r[0] === '역할')[1])}<br>${esc(p.tag)}</span>
+    <span class="pg">${String(startPage[p.id]).padStart(2, '0')}</span></a>`).join('')}</div>
+</div>`];
+
+S.push(['', ORANGE, `<div class="slide end">
+  <span class="label">Thank you</span>
+  <p class="statement">읽어 주셔서 <em>감사합니다.</em></p>
+  <p style="font-size:22px;color:var(--muted)">프로젝트별 상세 내용과 시연 영상은 포트폴리오 사이트에서 볼 수 있습니다.</p>
+  <div class="ct" style="display:flex;gap:34px;color:var(--muted);font-size:20px"><span>이재훈</span><span>h202407@gmail.com</span><span>010-3185-5358</span><a href="${SITE}">42jh.github.io/portfolio</a></div>
+</div>`]);
+
+const deck = document.getElementById('deck');
+deck.innerHTML = S.map(([sec, color, html], i) => html.replace('<div class="slide', `<div style="--accent:${color}" class="slide`)
+  .replace(/<\/div>\s*$/, i && sec ? `<div class="foot"><span class="label">${esc(sec)}</span><span class="label">${String(i + 1).padStart(2, '0')}</span></div></div>` : '</div>')).join('');
+
+// Korean labels read badly in the spaced mono style
+document.querySelectorAll('.label').forEach(el => /[가-힣]/.test(el.textContent) && el.classList.add('ko'));
+
+// photo-like captures embed losslessly (several MB each); re-encode them as JPEG for the PDF
+addEventListener('load', () => document.querySelectorAll('img[src$=".webp"]').forEach(img => {
+  if (/profile|logo/.test(img.src)) return;
+  try {
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0); img.src = c.toDataURL('image/jpeg', 0.86);
+  } catch (e) { /* file:// without --allow-file-access-from-files: keep the original */ }
+}));
+
+// overflow check: a slide whose content is taller than the page gets a red outline and its number recorded
+addEventListener('load', () => {
+  const bad = [...document.querySelectorAll('.slide:not(.cover)')].map((s, i) => {
+    const r = s.getBoundingClientRect(), pad = 30;
+    const over = [...s.querySelectorAll('*')].some(el => !el.closest('.foot') && el.getBoundingClientRect().bottom > r.bottom - pad && el.offsetParent);
+    if (over) s.classList.add('ovf');
+    return over ? i + 2 : 0;
+  }).filter(Boolean);
+  document.body.dataset.overflow = bad.join(',');
+});
+</script>
+</body>
+</html>
