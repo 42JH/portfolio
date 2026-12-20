@@ -73,8 +73,8 @@ document.getElementById('app').innerHTML = `
   ${o.lead ? `<p style="font-size:clamp(19px,2vw,24px);font-weight:700;letter-spacing:-.02em;margin-bottom:24px">${esc(o.lead)}</p>` : ''}
   ${o.parts ? `<div class="cols3">${o.parts.map(x => `<div class="box rv"><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join('')}</div><p style="color:var(--muted);margin-top:20px">${esc(o.note)}</p>` : ''}
   ${o.why ? `<div class="cols">
-      <div class="box rv"><span class="label">기술 선택 이유</span>${kv(o.why)}</div>
-      ${o.mine ? `<div class="box rv"><span class="label">내가 맡은 일</span>${kv(o.mine)}</div>`
+      <div class="box rv"><span class="label">${esc(o.whyTitle || '기술 선택 이유')}</span>${kv(o.why)}</div>
+      ${o.mine ? `<div class="box rv"><span class="label">${esc(o.mineTitle || '내가 맡은 일')}</span>${kv(o.mine)}</div>`
         : `<figure class="box rv"><span class="label">Analysis example</span><img src="${o.figure[0]}" alt="${esc(o.figure[1])}" style="margin:0 auto;border-radius:10px;max-height:340px"><figcaption>${esc(o.figure[1])}</figcaption></figure>`}
     </div>` : ''}
   ${o.shots ? `<div class="shots${o.shotsWide ? ' wide' : ''}">${o.shots.map(s => `<figure><img src="${s[0]}" alt="${esc(s[1])} 화면" loading="lazy"><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div>` : ''}
